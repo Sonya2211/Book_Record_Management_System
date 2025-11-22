@@ -1,45 +1,126 @@
-# Book-Record-Management-System
-    >>  server:
-        >> Storing book data (Basic)
-        >> User Registrations (Standard)
-        >> Subscription (Premium)
+
+# 📚 Book Record Management System
+
+A backend-driven system to manage users, books, and subscriptions. Includes issuing books, calculating fines, validating subscription status, and ensuring smooth library operations.
+
+---
+
+## 🚀 Features
+
+### **User Management**
+
+* User registration
+* View all users
+* Update/delete users
+* Subscription tracking
+* Subscription validation
+* Fine calculation for overdue books
+
+### **Book Management**
+
+* Add new books
+* View all books
+* Track issued books
+* Check books with fines
+
+### **Subscription Plans**
+
+* **3 Months**
+* **6 Months**
+* **12 Months**
+
+---
+
+# 🔗 Routes & Endpoints
+
+---
+
+## 👤 **Users**
+
+### `GET /users`
+
+Fetch all registered users.
+
+### `POST /users`
+
+Create a new user.
+
+---
+
+## 👤 **Users by ID**
+
+### `GET /users/{id}`
+
+Fetch user details by ID.
+
+### `PUT /users/{id}`
+
+Update user details.
+
+### `DELETE /users/{id}`
+
+Delete a user.
+⚠️ User can only be deleted if:
+
+* They have **no issued books**, and
+* **No pending fines**
+
+---
+
+## 🪪 **Subscription Details**
+
+### `GET /users/subscription-details/{id}`
+
+Returns:
+
+* Subscription type
+* Expiry date
+* Validity status
+* Any applicable fines
+
+---
+
+# 📘 **Books**
+
+### `GET /books`
+
+Get all books.
+
+### `POST /books`
+
+Add a new book.
+
+---
+
+# 📕 **Issued Books**
+
+### `GET /books/issued`
+
+Get all issued books.
+
+### `GET /books/issued/withfine`
+
+Get all issued books with pending fines.
+
+---
+
+# 💰 Fine Rules
+
+### 1️⃣ **Overdue Fine**
+
+* If a user misses the return date:
+  **Fine = ₹100**
+
+### 2️⃣ **Overdue + Subscription Expired**
+
+* If the user misses the return date **and** their subscription has expired:
+  **Fine = ₹200**
+
+**Example:**
+
+* Return date: **10 October 2024**
+* Returned late → **Fine: ₹100**
+* Returned late + subscription expired → **Fine: ₹200**
 
 
-# Routes & Endpoints
 
-## /users
-GET: Get all list of users
-POST: Create a new user
-
-## /users/{id}
-GET:Get user by their id
-PUT: Update user by their id
-DELETE: Delete a user by id (check if user have any issued book )&&(is their any fine to be collected)
-
-#Subscriptions:
-    >> 3 months
-    >> 6 months
-    >> 12 months
-
-## /users/subscription-details/{id}
-GET: get user subscription details
-    >> Data of subscriptions
-    >> Valid till
-    >> Fine if any
-
-
-## /books
-GET: Get all books
-POST: Add new book
-
-## /books/issued
-GET: Get all issued book
-
-## /books/issued/withfine
-GET: All books with fine
-
-
-# fine calculation 
-    >> if user has an issued book & issued book is to be returned by 10th october 2024, if he miss the date of return then he needs to pay fine of Rs. 100/- 
-
-    >> if user has an issued book & issued book is to be returned by 10th october 2024, if he miss the date of return & also his subscription also expired then he needs to pay fine of Rs. 200/-
